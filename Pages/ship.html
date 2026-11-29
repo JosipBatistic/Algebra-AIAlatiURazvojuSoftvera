@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ship | Aframax Loading Planner</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Aframax Loading Planner</h1>
+        <nav>
+            <ul>
+                <li><a href="../Main.html">Home</a></li>
+                <li><a href="ship.html" class="active">Ship</a></li>
+                <li><a href="planner.html">Loading Planner</a></li>
+                <li><a href="crew.html">Crew</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+        <main>
+        <section id="specs">
+            <h2>Ship Specifications</h2>
+            <p>Typical particulars for an Aframax-class crude oil tanker.</p>
+
+            <table id="specs-table">
+                <caption>General particulars</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Parameter</th>
+                        <th scope="col">Value</th>
+                        <th scope="col">Unit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Length overall</th>
+                        <td>245</td>
+                        <td>m</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Beam</th>
+                        <td>42</td>
+                        <td>m</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Depth</th>
+                        <td>21</td>
+                        <td>m</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Design draft</th>
+                        <td>14.9</td>
+                        <td>m</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Deadweight</th>
+                        <td>105 000</td>
+                        <td>t</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="tanks">
+            <h2>Tank Overview</h2>
+            <p>TODO: one sentence about cargo and slop tanks.</p>
+
+            <table id="tanks-table">
+                <caption>Cargo and slop tanks</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Side</th>
+                        <th scope="col">Capacity (m³)</th>
+                    </tr>
+                </thead>
+                <tbody id="tanks-table-body">
+                    <!-- Rows will be generated from data/tanks.json -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aframax Loading Planner</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
