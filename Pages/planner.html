@@ -21,10 +21,88 @@
         </nav>
     </header>
 
-    <main>
-        <section>
-            <h2>Loading Planner</h2>
-            <p>TODO</p>
+        <main>
+        <section id="plan-form-section">
+            <h2>New Loading Plan</h2>
+
+            <form id="plan-form" novalidate>
+                <input type="hidden" id="plan-id" name="planId" value="">
+
+                <div class="form-group">
+                    <label for="plan-name">Plan name</label>
+                    <input type="text" id="plan-name" name="planName" required minlength="3" maxlength="30">
+                </div>
+
+                <fieldset>
+                    <legend>Cargo type</legend>
+                    <label><input type="radio" name="cargo" value="light" required> Light crude oil</label>
+                    <label><input type="radio" name="cargo" value="medium"> Medium crude oil</label>
+                    <label><input type="radio" name="cargo" value="heavy"> Heavy crude oil</label>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="tank-select">Tank</label>
+                    <select id="tank-select" name="tank" required disabled>
+                        <option value="">Select cargo type first</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity (m³)</label>
+                    <input type="number" id="quantity" name="quantity" min="0" step="10" required disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="fill-level">Fill level: <output id="fill-output">0</output>%</label>
+                    <input type="range" id="fill-level" name="fillLevel" min="0" max="98" value="0" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="marker-color">Marker colour</label>
+                    <input type="color" id="marker-color" name="markerColor" value="#d4a72c">
+                </div>
+
+                <div class="form-group">
+                    <label for="loading-date">Loading date</label>
+                    <input type="date" id="loading-date" name="loadingDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="confirm-check" name="confirm" required>
+                        I confirm the plan has been checked
+                    </label>
+                </div>
+
+                <p id="form-message" role="alert"></p>
+
+                <button type="submit">Add to plan</button>
+            </form>
+        </section>
+
+        <section id="tank-plan-section">
+            <h2>Tank Plan</h2>
+            <div id="tank-grid">
+                <!-- Tank cells will be generated from data/tanks.json -->
+            </div>
+        </section>
+
+        <section id="results-section">
+            <h2>Results</h2>
+            <ul id="results-list">
+                <li>Total cargo: <span id="result-mass">0</span> t</li>
+                <li>Displacement: <span id="result-displacement">0</span> t</li>
+                <li>Draft: <span id="result-draft">0</span> m</li>
+                <li>GM: <span id="result-gm">0</span> m</li>
+            </ul>
+            <p id="result-status"></p>
+        </section>
+
+        <section id="plan-list-section">
+            <h2>Current Plan</h2>
+            <ul id="plan-list">
+                <!-- Plan entries will be added here by JavaScript -->
+            </ul>
         </section>
     </main>
 
