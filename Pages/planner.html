@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Planner | Aframax Loading Planner</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <a href="../Main.html" class="brand">
+            <img src="../images/logo.svg" alt="Aframax Loading Planner logo" class="logo">
+            <h1>Aframax Loading Planner</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="../Main.html">Home</a></li>
+                <li><a href="ship.html" class="active">Ship</a></li>
+                <li><a href="planner.html">Loading Planner</a></li>
+                <li><a href="crew.html">Crew</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="plan-bar">
+            <h2>Loading Plan</h2>
+            <div class="plan-controls">
+                <label for="plan-select">Active plan</label>
+                <select id="plan-select" name="activePlan">
+                    <option value="">No plan selected</option>
+                </select>
+
+                <button type="button" id="new-plan-btn">New plan</button>
+                <button type="button" id="save-plan-btn" disabled>Save plan</button>
+                <button type="button" id="delete-plan-btn" disabled>Delete plan</button>
+            </div>
+            <p id="plan-status" role="status">Create a new plan or select an existing one to start loading.</p>
+        </section>
+
+        <section id="tank-plan-section">
+            <h2>Tank Plan</h2>
+            <div id="ship-hull">
+                <div id="tank-grid">
+                    <!-- Tank cells will be generated from data/tanks.json -->
+                </div>
+            </div>
+        </section>
+
+        <section id="results-section">
+            <h2>Results</h2>
+            <ul id="results-list">
+                <li>Total cargo: <span id="result-mass">0</span> t</li>
+                <li>Displacement: <span id="result-displacement">0</span> t</li>
+                <li>Draft: <span id="result-draft">0</span> m</li>
+                <li>GM: <span id="result-gm">0</span> m</li>
+            </ul>
+            <p id="result-status"></p>
+        </section>
+
+        <section id="plan-list-section">
+            <h2>Loaded Tanks</h2>
+
+            <label for="plan-sort">Sort by</label>
+            <select id="plan-sort" name="sortBy">
+                <option value="tank">Tank</option>
+                <option value="volume">Volume</option>
+                <option value="cargo">Cargo type</option>
+            </select>
+
+            <ul id="plan-list">
+                <!-- Loaded tanks of the active plan will be added here by JavaScript -->
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aframax Loading Planner</p>
+    </footer>
+
+    <!-- Dialog 1: create a new plan -->
+    <dialog id="new-plan-dialog">
+        <form id="new-plan-form" novalidate>
+            <h3>New Plan</h3>
+            <input type="hidden" id="plan-id" name="planId" value="">
+
+            <div class="form-group">
+                <label for="plan-name">Plan name</label>
+                <input type="text" id="plan-name" name="planName" required minlength="3" maxlength="30">
+            </div>
+
+            <div class="form-group">
+                <label for="loading-date">Loading date</label>
+                <input type="date" id="loading-date" name="loadingDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="plan-color">Plan colour</label>
+                <input type="color" id="plan-color" name="planColor" value="#1e6fb5">
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="include-slop" name="includeSlop" checked>
+                    Include slop tanks
+                </label>
+            </div>
+
+            <p id="new-plan-message" role="alert"></p>
+
+            <div class="dialog-buttons">
+                <button type="button" id="new-plan-cancel">Cancel</button>
+                <button type="submit">Create plan</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Dialog 2: fill a tank -->
+    <dialog id="tank-dialog">
+        <form id="tank-form" novalidate>
+            <h3 id="tank-dialog-title">Tank</h3>
+            <input type="hidden" id="tank-id" name="tankId" value="">
+
+            <p>Capacity: <span id="tank-capacity">0</span> m³ (maximum fill 98%)</p>
+
+            <fieldset>
+                <legend>Cargo type</legend>
+                <label><input type="radio" name="cargo" value="light" required> Light crude oil</label>
+                <label><input type="radio" name="cargo" value="medium"> Medium crude oil</label>
+                <label><input type="radio" name="cargo" value="heavy"> Heavy crude oil</label>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="quantity">Quantity (m³)</label>
+                <input type="number" id="quantity" name="quantity" min="0" step="10" required disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="fill-level">Fill level: <output id="fill-output">0</output>%</label>
+                <input type="range" id="fill-level" name="fillLevel" min="0" max="98" value="0" disabled>
+            </div>
+
+            <p id="tank-message" role="alert"></p>
+
+            <div class="dialog-buttons">
+                <button type="button" id="tank-cancel">Cancel</button>
+                <button type="button" id="tank-clear">Empty tank</button>
+                <button type="submit">OK</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
