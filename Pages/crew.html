@@ -9,23 +9,135 @@
 <body>
 
     <header>
-        <h1>Aframax Loading Planner</h1>
+        <a href="../Main.html" class="brand">
+            <img src="../images/logo.svg" alt="Aframax Loading Planner logo" class="logo">
+            <h1>Aframax Loading Planner</h1>
+        </a>
         <nav>
             <ul>
                 <li><a href="../Main.html">Home</a></li>
-                <li><a href="ship.html">Ship</a></li>
+                <li><a href="ship.html" class="active">Ship</a></li>
                 <li><a href="planner.html">Loading Planner</a></li>
-                <li><a href="crew.html" class="active">Crew</a></li>
+                <li><a href="crew.html">Crew</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section>
-            <h2>Crew</h2>
-            <p>TODO</p>
+
+        <section id="crew-form-section">
+            <h2>Register Crew Member</h2>
+            <p>Register the officers and ratings who are allowed to approve loading plans.</p>
+
+            <form id="crew-form" novalidate>
+                <input type="hidden" id="member-id" name="memberId" value="">
+
+                <div class="form-group">
+                    <label for="member-name">Full name</label>
+                    <input type="text" id="member-name" name="memberName" required minlength="3" maxlength="40">
+                </div>
+
+                <div class="form-group">
+                    <label for="member-password">Password</label>
+                    <input type="password" id="member-password" name="memberPassword" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="member-password-repeat">Repeat password</label>
+                    <input type="password" id="member-password-repeat" name="memberPasswordRepeat" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="member-birth">Date of birth</label>
+                    <input type="date" id="member-birth" name="memberBirth" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="member-experience">Years at sea</label>
+                    <input type="number" id="member-experience" name="memberExperience" min="0" max="50" step="1" required>
+                </div>
+
+                                <div class="form-group">
+                    <label for="member-rank">Rank</label>
+                    <select id="member-rank" name="memberRank" required>
+                        <option value="">Select rank</option>
+
+                        <optgroup label="Deck department">
+                            <option value="master" data-dept="deck">Master</option>
+                            <option value="chief-officer" data-dept="deck">Chief Officer</option>
+                            <option value="second-officer" data-dept="deck">Second Officer</option>
+                            <option value="third-officer" data-dept="deck">Third Officer</option>
+                            <option value="deck-cadet" data-dept="deck">Deck Cadet</option>
+                            <option value="bosun" data-dept="deck">Bosun</option>
+                            <option value="pumpman" data-dept="deck">Pumpman</option>
+                            <option value="able-seaman" data-dept="deck">Able Seaman (AB)</option>
+                            <option value="ordinary-seaman" data-dept="deck">Ordinary Seaman (OS)</option>
+                        </optgroup>
+
+                        <optgroup label="Engine department">
+                            <option value="chief-engineer" data-dept="engine">Chief Engineer</option>
+                            <option value="second-engineer" data-dept="engine">Second Engineer</option>
+                            <option value="third-engineer" data-dept="engine">Third Engineer</option>
+                            <option value="fourth-engineer" data-dept="engine">Fourth Engineer</option>
+                            <option value="eto" data-dept="engine">Electro-Technical Officer (ETO)</option>
+                            <option value="engine-cadet" data-dept="engine">Engine Cadet</option>
+                            <option value="fitter" data-dept="engine">Fitter</option>
+                            <option value="motorman" data-dept="engine">Motorman</option>
+                            <option value="wiper" data-dept="engine">Wiper</option>
+                        </optgroup>
+
+                        <optgroup label="Catering department">
+                            <option value="chief-cook" data-dept="catering">Chief Cook</option>
+                            <option value="steward" data-dept="catering">Steward</option>
+                            <option value="messman" data-dept="catering">Messman</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="member-photo">Photo</label>
+                    <input type="file" id="member-photo" name="memberPhoto" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="member-terms" name="memberTerms" required>
+                        I confirm that the data above is correct
+                    </label>
+                </div>
+
+                <p id="crew-message" role="alert"></p>
+
+                <button type="submit">Add crew member</button>
+            </form>
         </section>
+
+        <section id="crew-list-section">
+            <h2>Crew List</h2>
+
+                        <div class="list-controls">
+                <label for="crew-filter">Department</label>
+                <select id="crew-filter" name="crewFilter">
+                    <option value="all">All departments</option>
+                    <option value="deck">Deck</option>
+                    <option value="engine">Engine</option>
+                    <option value="catering">Catering</option>
+                </select>
+
+                <label for="crew-sort">Sort by</label>
+                <select id="crew-sort" name="crewSort">
+                    <option value="name">Name</option>
+                    <option value="experience">Years at sea</option>
+                    <option value="rank">Rank (seniority)</option>
+                </select>
+            </div>
+
+            <ul id="crew-list">
+                <!-- Crew members will be added here by JavaScript -->
+            </ul>
+        </section>
+
     </main>
 
     <footer>
