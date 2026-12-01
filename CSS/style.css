@@ -1,16 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
 /* ===== 1. Variables ===== */
 :root {
     --color-bg: #f2f6fa;
     --color-card: #ffffff;
     --color-primary: #0b3c5d;
+    --color-primary-light: #14598a;
     --color-accent: #e8731a;
     --color-text: #1b2733;
     --color-muted: #5b6b7a;
     --color-border: #c9d6e2;
 
-    --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-
-    --radius: 8px;
+    --font-main: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --radius: 4px;
     --space: 1rem;
 }
 
@@ -20,9 +22,13 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     font-family: var(--font-main);
-    font-size: 1rem;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
@@ -34,9 +40,13 @@ img {
     display: block;
 }
 
-h2 {
-    margin: 0 0 0.75rem;
-    font-size: 1.5rem;
+h2 
+{
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--color-primary);
 }
 
@@ -54,13 +64,16 @@ a:hover {
 
 /* ===== 3. Header and navigation ===== */
 header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space);
     padding: var(--space) 2rem;
-    background-color: var(--color-primary);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
     color: #ffffff;
 }
 
@@ -72,46 +85,69 @@ header {
     text-decoration: none;
 }
 
+.brand:hover {
+    color: #ffffff;
+}
+
 .logo {
     width: 48px;
     height: 48px;
 }
 
-header h1 {
+header header h1 {
     margin: 0;
-    font-size: 1.5rem;
-    letter-spacing: 0.05em;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
 nav ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+nav li + li {
+    border-left: 1px solid rgba(255, 255, 255, 0.4);
+}
+
 nav a {
     display: block;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius);
+    padding: 0.6rem 1.25rem;
     color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 nav a:hover,
-nav a.active {
-    background-color: var(--color-accent);
+nav a:focus-visible {
     color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-bottom-color: #ffffff;
+    outline: none;
+}
+
+nav a.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-bottom-color: var(--color-accent);
 }
 
 /* ===== 4. Page layout ===== */
 main {
     display: flex;
     flex-direction: column;
+    flex: 1;
     gap: 2rem;
+    width: 100%;
     max-width: 1100px;
     margin: 2rem auto;
     padding: 0 var(--space);
@@ -121,7 +157,18 @@ main > section {
     padding: 1.5rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    background-color: var(--color-card);
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 3px rgba(11, 60, 93, 0.08);
+}
+
+main > section > h2::after 
+{
+    content: "";
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-top: 0.6rem;
+    background: linear-gradient(90deg, var(--color-accent) 0 64px, var(--color-border) 64px 100%);
 }
 
 footer {
@@ -147,4 +194,29 @@ footer {
     max-height: 320px;
     object-fit: cover;
     border-radius: var(--radius);
+}
+
+/* ===== 6. Blueprint background ===== */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Blueprint grid */
+body::before {
+    background-image:
+        linear-gradient(rgba(11, 60, 93, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 60, 93, 0.07) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Ship drawing */
+body::after {
+    background: url("../images/blueprint.png") center / contain no-repeat;
+    opacity: 0.12;
+    mix-blend-mode: multiply;
 }
