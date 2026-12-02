@@ -1,0 +1,13 @@
+        <section id="tank-plan-section">
+            <h2>Tank Plan</h2>
+            <div class="hull-scroll">
+                <div id="ship-hull">
+                    <svg class="hull-outline" viewBox="0 0 1000 176" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0,54 Q60,6 170,0 L760,0 C880,0 975,40 1000,88 C975,136 880,176 760,176 L170,176 Q60,170 0,127 Z"/>
+                    </svg>
+                    <div id="tank-grid">
+                        <!-- Tank cells will be generated from data/tanks.json -->
+                    </div>
+                </div>
+            </div>
+        </section>
