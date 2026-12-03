@@ -1,0 +1,5 @@
+[
+    { "id": "light",  "name": "Light crude oil",  "density": 0.83, "color": "#d4a72c" },
+    { "id": "medium", "name": "Medium crude oil", "density": 0.87, "color": "#a0522d" },
+    { "id": "heavy",  "name": "Heavy crude oil",  "density": 0.93, "color": "#4a3728" }
+]

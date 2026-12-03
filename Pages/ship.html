@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ship | Aframax Loading Planner</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
 
     <header>
@@ -24,7 +26,7 @@
         </nav>
     </header>
 
-        <main>
+    <main>
         <section id="specs">
             <h2>Ship Specifications</h2>
             <p>Typical particulars for an Aframax-class crude oil tanker.</p>
@@ -71,6 +73,43 @@
         <section id="tanks">
             <h2>Tank Overview</h2>
             <p>TODO: one sentence about cargo and slop tanks.</p>
+            <p id="tanks-message" role="alert"></p>
+
+            <div class="list-controls">
+                <div class="control">
+                    <label for="tank-search">Search</label>
+                    <input type="text" id="tank-search" name="tankSearch" placeholder="e.g. No.3">
+                </div>
+
+                <div class="control">
+                    <label for="tank-type-filter">Type</label>
+                    <select id="tank-type-filter" name="tankType">
+                        <option value="all">All types</option>
+                        <option value="cargo">Cargo</option>
+                        <option value="slop">Slop</option>
+                    </select>
+                </div>
+
+                <div class="control">
+                    <label for="tank-side-filter">Side</label>
+                    <select id="tank-side-filter" name="tankSide">
+                        <option value="all">Both sides</option>
+                        <option value="Port">Port</option>
+                        <option value="Starboard">Starboard</option>
+                    </select>
+                </div>
+
+                <div class="control">
+                    <label for="tank-sort">Sort by</label>
+                    <select id="tank-sort" name="tankSort">
+                        <option value="id">ID</option>
+                        <option value="name">Name</option>
+                        <option value="capacity-desc">Capacity (largest first)</option>
+                        <option value="capacity-asc">Capacity (smallest first)</option>
+                    </select>
+                </div>
+            </div>
+            <p id="tanks-count" role="status"></p>
 
             <table id="tanks-table">
                 <caption>Cargo and slop tanks</caption>
@@ -93,6 +132,8 @@
         <p>&copy; 2026 Aframax Loading Planner</p>
     </footer>
 
-    <script src="../js/main.js"></script>
+    <script src="../JavaScript/main.js"></script>
+    <script type="module" src="../JavaScript/ship.js"></script>
 </body>
+
 </html>

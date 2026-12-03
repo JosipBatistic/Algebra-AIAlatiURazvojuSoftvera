@@ -1,0 +1,16 @@
+[
+    { "id": 1,  "name": "Slop Tank P",       "short": "SLOP P", "type": "slop",  "side": "Port",      "col": 1, "row": 1, "capacity": 1200,  "vcg": 10.5 },
+    { "id": 2,  "name": "Slop Tank S",       "short": "SLOP S", "type": "slop",  "side": "Starboard", "col": 1, "row": 2, "capacity": 1200,  "vcg": 10.5 },
+    { "id": 3,  "name": "No.6 Cargo Tank P", "short": "6P",     "type": "cargo", "side": "Port",      "col": 2, "row": 1, "capacity": 10500, "vcg": 10.5 },
+    { "id": 4,  "name": "No.6 Cargo Tank S", "short": "6S",     "type": "cargo", "side": "Starboard", "col": 2, "row": 2, "capacity": 10500, "vcg": 10.5 },
+    { "id": 5,  "name": "No.5 Cargo Tank P", "short": "5P",     "type": "cargo", "side": "Port",      "col": 3, "row": 1, "capacity": 11500, "vcg": 10.5 },
+    { "id": 6,  "name": "No.5 Cargo Tank S", "short": "5S",     "type": "cargo", "side": "Starboard", "col": 3, "row": 2, "capacity": 11500, "vcg": 10.5 },
+    { "id": 7,  "name": "No.4 Cargo Tank P", "short": "4P",     "type": "cargo", "side": "Port",      "col": 4, "row": 1, "capacity": 11500, "vcg": 10.5 },
+    { "id": 8,  "name": "No.4 Cargo Tank S", "short": "4S",     "type": "cargo", "side": "Starboard", "col": 4, "row": 2, "capacity": 11500, "vcg": 10.5 },
+    { "id": 9,  "name": "No.3 Cargo Tank P", "short": "3P",     "type": "cargo", "side": "Port",      "col": 5, "row": 1, "capacity": 11500, "vcg": 10.5 },
+    { "id": 10, "name": "No.3 Cargo Tank S", "short": "3S",     "type": "cargo", "side": "Starboard", "col": 5, "row": 2, "capacity": 11500, "vcg": 10.5 },
+    { "id": 11, "name": "No.2 Cargo Tank P", "short": "2P",     "type": "cargo", "side": "Port",      "col": 6, "row": 1, "capacity": 11500, "vcg": 10.5 },
+    { "id": 12, "name": "No.2 Cargo Tank S", "short": "2S",     "type": "cargo", "side": "Starboard", "col": 6, "row": 2, "capacity": 11500, "vcg": 10.5 },
+    { "id": 13, "name": "No.1 Cargo Tank P", "short": "1P",     "type": "cargo", "side": "Port",      "col": 7, "row": 1, "capacity": 8000,  "vcg": 10.5 },
+    { "id": 14, "name": "No.1 Cargo Tank S", "short": "1S",     "type": "cargo", "side": "Starboard", "col": 7, "row": 2, "capacity": 8000,  "vcg": 10.5 }
+]
