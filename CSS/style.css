@@ -94,7 +94,7 @@ header {
     height: 48px;
 }
 
-header header h1 {
+header h1 {
     margin: 0;
     font-size: 1.15rem;
     font-weight: 600;
@@ -304,11 +304,6 @@ main > section::after {
     main > section:nth-child(4) { animation-delay: 0.3s; }
     main > section:nth-child(5) { animation-delay: 0.4s; }
     main > section:nth-child(n+6) { animation-delay: 0.5s; }
-
-    body::before {
-        inset: -100px;
-        animation: grid-drift 60s linear infinite;
-    }
 }
 
 /* ===== 8. Forms ===== */
@@ -694,19 +689,6 @@ dialog h3 {
     gap: 4px;
 }
 
-/* Gradient border on the card around the map */
-#tank-plan-section {
-    border: 2px solid transparent;
-    background:
-        linear-gradient(#ffffff, #ffffff) padding-box,
-        linear-gradient(135deg, var(--color-accent), var(--color-primary-light)) border-box;
-}
-
-#tank-plan-section::before,
-#tank-plan-section::after {
-    display: none;
-}
-
 /* Single tank cell */
 .tank {
     position: relative;
@@ -766,4 +748,96 @@ dialog h3 {
     border-color: var(--color-border);
     color: var(--color-muted);
     cursor: not-allowed;
+}
+
+/* ===== 15. Image border (gallery picture) ===== */
+#gallery-image {
+    border: 8px solid transparent;
+    border-image: url("../images/border.svg") 12 round;
+}
+
+/* ===== 16. Responsive design ===== */
+
+/* Tablet */
+@media (max-width: 900px) {
+    header {
+        padding: var(--space) 1rem;
+    }
+
+    main {
+        gap: 1.5rem;
+        margin: 1.5rem auto;
+    }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    header {
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    header h1 {
+        font-size: 1rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav li + li {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    main > section {
+        padding: 1rem;
+    }
+
+    .hero {
+        flex-direction: column;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    #tank-grid {
+        gap: 3px;
+    }
+
+    .tank {
+        padding: 0.2rem;
+        font-size: 0.65rem;
+    }
+
+    #specs-table,
+    #tanks-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .plan-controls,
+    .list-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .plan-controls select,
+    .list-controls select {
+        width: 100%;
+    }
+
+    .dialog-buttons button {
+        flex: 1 1 auto;
+    }
 }
