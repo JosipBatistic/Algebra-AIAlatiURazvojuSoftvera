@@ -16,8 +16,8 @@
         <nav>
             <ul>
                 <li><a href="../Main.html">Home</a></li>
-                <li><a href="ship.html" class="active">Ship</a></li>
-                <li><a href="planner.html">Loading Planner</a></li>
+                <li><a href="ship.html">Ship</a></li>
+                <li><a href="planner.html" class="active">Loading Planner</a></li>
                 <li><a href="crew.html">Crew</a></li>
                 <li><a href="about.html">About</a></li>
             </ul>
@@ -40,12 +40,17 @@
             </div>
             <p id="plan-status" role="status">Create a new plan or select an existing one to start loading.</p>
         </section>
-
+            
         <section id="tank-plan-section">
             <h2>Tank Plan</h2>
-            <div id="ship-hull">
-                <div id="tank-grid">
-                    <!-- Tank cells will be generated from data/tanks.json -->
+            <div class="hull-scroll">
+                <div id="ship-hull">
+                    <svg class="hull-outline" viewBox="0 0 1000 176" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M0,54 Q60,6 170,0 L760,0 C880,0 975,40 1000,88 C975,136 880,176 760,176 L170,176 Q60,170 0,127 Z"/>
+                    </svg>
+                    <div id="tank-grid">
+                        <!-- Tank cells will be generated from data/tanks.json -->
+                    </div>
                 </div>
             </div>
         </section>
