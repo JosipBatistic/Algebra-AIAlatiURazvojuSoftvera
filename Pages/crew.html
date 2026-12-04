@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crew | Aframax Loading Planner</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
 
     <header>
@@ -45,7 +47,8 @@
 
                 <div class="form-group">
                     <label for="member-password-repeat">Repeat password</label>
-                    <input type="password" id="member-password-repeat" name="memberPasswordRepeat" required minlength="6">
+                    <input type="password" id="member-password-repeat" name="memberPasswordRepeat" required
+                        minlength="6">
                 </div>
 
                 <div class="form-group">
@@ -55,10 +58,11 @@
 
                 <div class="form-group">
                     <label for="member-experience">Years at sea</label>
-                    <input type="number" id="member-experience" name="memberExperience" min="0" max="50" step="1" required>
+                    <input type="number" id="member-experience" name="memberExperience" min="0" max="50" step="1"
+                        required>
                 </div>
 
-                                <div class="form-group">
+                <div class="form-group">
                     <label for="member-rank">Rank</label>
                     <select id="member-rank" name="memberRank" required>
                         <option value="">Select rank</option>
@@ -116,22 +120,27 @@
         <section id="crew-list-section">
             <h2>Crew List</h2>
 
-                        <div class="list-controls">
-                <label for="crew-filter">Department</label>
-                <select id="crew-filter" name="crewFilter">
-                    <option value="all">All departments</option>
-                    <option value="deck">Deck</option>
-                    <option value="engine">Engine</option>
-                    <option value="catering">Catering</option>
-                </select>
+            <div class="list-controls">
+                <div class="control">
+                    <label for="crew-filter">Department</label>
+                    <select id="crew-filter" name="crewFilter">
+                        <option value="all">All departments</option>
+                        <option value="deck">Deck</option>
+                        <option value="engine">Engine</option>
+                        <option value="catering">Catering</option>
+                    </select>
+                </div>
 
-                <label for="crew-sort">Sort by</label>
-                <select id="crew-sort" name="crewSort">
-                    <option value="name">Name</option>
-                    <option value="experience">Years at sea</option>
-                    <option value="rank">Rank (seniority)</option>
-                </select>
+                <div class="control">
+                    <label for="crew-sort">Sort by</label>
+                    <select id="crew-sort" name="crewSort">
+                        <option value="name">Name</option>
+                        <option value="experience">Years at sea</option>
+                        <option value="rank">Rank (seniority)</option>
+                    </select>
+                </div>
             </div>
+            <p id="crew-count" role="status"></p>
 
             <ul id="crew-list">
                 <!-- Crew members will be added here by JavaScript -->
@@ -145,5 +154,7 @@
     </footer>
 
     <script src="../JavaScript/main.js"></script>
+    <script type="module" src="../JavaScript/crew.js"></script>
 </body>
+
 </html>

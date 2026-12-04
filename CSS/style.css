@@ -856,3 +856,20 @@ dialog h3 {
         flex: 1 1 auto;
     }
 }
+
+#plan-list button {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+}
+
+#crew-count {
+    margin: 0.75rem 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+#plan-list button,
+#crew-list button {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+}

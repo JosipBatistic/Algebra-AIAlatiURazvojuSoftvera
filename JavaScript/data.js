@@ -1,4 +1,4 @@
-import { Tank, Cargo } from "./models.js";
+import { Tank, Cargo, Ship } from "./models.js";
 
 async function loadJSON(url) {
     const response = await fetch(url);
@@ -18,4 +18,8 @@ export async function loadTanks(url) {
 export async function loadCargo(url) {
     const data = await loadJSON(url);
     return data.map(item => new Cargo(item));
+}
+
+export async function loadShip(url) {
+    return new Ship(await loadJSON(url));
 }

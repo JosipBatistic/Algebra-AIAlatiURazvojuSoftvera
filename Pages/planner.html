@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Loading Planner | Aframax Loading Planner</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
 
     <header>
@@ -40,13 +42,14 @@
             </div>
             <p id="plan-status" role="status">Create a new plan or select an existing one to start loading.</p>
         </section>
-            
+
         <section id="tank-plan-section">
             <h2>Tank Plan</h2>
             <div class="hull-scroll">
                 <div id="ship-hull">
                     <svg class="hull-outline" viewBox="0 0 1000 176" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M0,54 Q60,6 170,0 L760,0 C880,0 975,40 1000,88 C975,136 880,176 760,176 L170,176 Q60,170 0,127 Z"/>
+                        <path
+                            d="M0,54 Q60,6 170,0 L760,0 C880,0 975,40 1000,88 C975,136 880,176 760,176 L170,176 Q60,170 0,127 Z" />
                     </svg>
                     <div id="tank-grid">
                         <!-- Tank cells will be generated from data/tanks.json -->
@@ -160,5 +163,7 @@
     </dialog>
 
     <script src="../JavaScript/main.js"></script>
+    <script type="module" src="../JavaScript/planner.js"></script>
 </body>
+
 </html>

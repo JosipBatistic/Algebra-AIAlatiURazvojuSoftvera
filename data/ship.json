@@ -1,0 +1,12 @@
+{
+    "lightship": { "mass": 22000, "kg": 11.5 },
+    "otherDeadweight": { "mass": 2500, "kg": 6.0 },
+    "minGM": 0.15,
+    "hydrostatics": [
+        { "displacement": 22000,  "draft": 3.0,  "km": 54.0 },
+        { "displacement": 38000,  "draft": 4.6,  "km": 36.0 },
+        { "displacement": 60000,  "draft": 7.3,  "km": 25.0 },
+        { "displacement": 95000,  "draft": 11.3, "km": 19.5 },
+        { "displacement": 127000, "draft": 14.9, "km": 18.0 }
+    ]
+}
