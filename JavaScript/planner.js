@@ -53,11 +53,18 @@ const loadSorters = {
 /* ---------- Helpers ---------- */
 
 function setMessage(element, text, type = "") {
-    element.textContent = text;
+    const changed = element.textContent !== text;
+
     element.classList.remove("error", "success");
 
     if (type) {
         element.classList.add(type);
+    }
+
+    // jQuery: new text fades in. fadeTo changes only the opacity, so nothing jumps.
+    // Unchanged text is left alone, otherwise the status line would flicker on every redraw.
+    if (changed) {
+        $(element).stop(true).css("opacity", 0).text(text).fadeTo(250, 1);
     }
 }
 

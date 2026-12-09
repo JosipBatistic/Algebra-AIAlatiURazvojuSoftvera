@@ -1,27 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aframax Loading Planner</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <header>
-    <a href="Main.html" class="brand">
-        <img src="images/logo.svg" alt="Aframax Loading Planner logo" class="logo">
-        <h1>Aframax Loading Planner</h1>
-    </a>
-    <nav>
-        <ul>
-            <li><a href="Main.html" class="active">Home</a></li>
-            <li><a href="pages/ship.html">Ship</a></li>
-            <li><a href="pages/planner.html">Loading Planner</a></li>
-            <li><a href="pages/crew.html">Crew</a></li>
-            <li><a href="pages/about.html">About</a></li>
-        </ul>
-    </nav>
+        <a href="Main.html" class="brand">
+            <img src="images/logo.svg" alt="Aframax Loading Planner logo" class="logo">
+            <h1>Aframax Loading Planner</h1>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="Main.html" class="active">Home</a></li>
+                <li><a href="pages/ship.html">Ship</a></li>
+                <li><a href="pages/planner.html">Loading Planner</a></li>
+                <li><a href="pages/crew.html">Crew</a></li>
+                <li><a href="pages/about.html">About</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
@@ -36,7 +38,12 @@
 
         <section id="gallery">
             <h2>Gallery</h2>
-            <img src="images/image1.jpg" alt="Aframax tanker" id="gallery-image">
+            <img src="images/slide1.jpg" alt="Front view of the tanker model" id="gallery-image">
+            <p id="gallery-caption" class="gallery-caption" role="status"></p>
+            <div class="gallery-controls">
+                <button type="button" id="slide-prev" aria-label="Previous picture">Previous</button>
+                <button type="button" id="slide-next" aria-label="Next picture">Next</button>
+            </div>
         </section>
 
         <section id="clock-section">
@@ -64,4 +71,5 @@
 
     <script src="JavaScript/main.js"></script>
 </body>
+
 </html>

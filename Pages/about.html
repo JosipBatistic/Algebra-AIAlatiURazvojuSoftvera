@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Aframax Loading Planner</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
 
     <header>
@@ -31,6 +33,7 @@
             <ul>
                 <li><a href="#purpose">Purpose of the application</a></li>
                 <li><a href="#how-it-works">How it works</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#simulator">Simulator demo</a></li>
                 <li><a href="#links">Useful links</a></li>
             </ul>
@@ -39,7 +42,8 @@
         <section id="purpose">
             <h2>Purpose of the Application</h2>
             <p>TODO: 3-4 sentences. What is the app, who is it for, and how does it relate to your tanker simulator?</p>
-            <p><strong>Note:</strong> this is a simplified educational tool and must not be used for real cargo operations.</p>
+            <p><strong>Note:</strong> this is a simplified educational tool and must not be used for real cargo
+                operations.</p>
         </section>
 
         <section id="how-it-works">
@@ -53,16 +57,68 @@
             <p><a href="planner.html">Open the Loading Planner</a></p>
         </section>
 
+        <section id="faq">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="accordion">
+                <h3>
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="faq-1">
+                        How are mass and displacement calculated?
+                    </button>
+                </h3>
+                <div class="accordion-panel" id="faq-1">
+                    <p>The mass of a tank is its volume multiplied by the density of the cargo. Displacement is the mass
+                        of the empty ship, plus fixed stores and fuel, plus the total cargo.</p>
+                </div>
+
+                <h3>
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="faq-2">
+                        Where do draft and GM come from?
+                    </button>
+                </h3>
+                <div class="accordion-panel" id="faq-2">
+                    <p>A small hydrostatic table gives draft and KM for a few displacements, and values in between are
+                        found by linear interpolation. KG is the weighted average of the heights of all weights on
+                        board, and GM is KM minus KG.</p>
+                </div>
+
+                <h3>
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="faq-3">
+                        Why can a tank not be filled above 98%?
+                    </button>
+                </h3>
+                <div class="accordion-panel" id="faq-3">
+                    <p>Oil expands when it warms up, so a margin is always left at the top of the tank.</p>
+                </div>
+
+                <h3>
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="faq-4">
+                        Where are my plans and crew stored?
+                    </button>
+                </h3>
+                <div class="accordion-panel" id="faq-4">
+                    <p>Only in the local storage of your browser. Nothing is sent to a server, and passwords are never
+                        stored.</p>
+                </div>
+
+                <h3>
+                    <button type="button" class="accordion-toggle" aria-expanded="false" aria-controls="faq-5">
+                        What is simplified?
+                    </button>
+                </h3>
+                <div class="accordion-panel" id="faq-5">
+                    <p>Free surface effect, trim and hull strength are not calculated, and every tank has a single fixed
+                        centre of gravity. The application is an educational tool and must not be used for real cargo
+                        operations.</p>
+                </div>
+            </div>
+        </section>
+
         <section id="simulator">
             <h2>Simulator Demo</h2>
             <p>TODO: one sentence about the video.</p>
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
-                title="Tanker simulator demo video"
-                width="560"
-                height="315"
-                loading="lazy"
-                allowfullscreen>
+            <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Tanker simulator demo video"
+                width="560" height="315" loading="lazy" allowfullscreen>
             </iframe>
         </section>
 
@@ -70,10 +126,12 @@
             <h2>Useful Links</h2>
             <ul>
                 <li>
-                    <a href="https://github.com/YOUR-USERNAME/aframax-loading-planner" target="_blank" rel="noopener">Project repository (GitHub)</a>
+                    <a href="https://github.com/YOUR-USERNAME/aframax-loading-planner" target="_blank"
+                        rel="noopener">Project repository (GitHub)</a>
                 </li>
                 <li>
-                    <a href="https://en.wikipedia.org/wiki/Oil_tanker" target="_blank" rel="noopener">Oil tankers (Wikipedia)</a>
+                    <a href="https://en.wikipedia.org/wiki/Oil_tanker" target="_blank" rel="noopener">Oil tankers
+                        (Wikipedia)</a>
                 </li>
             </ul>
             <p><a href="#contents">Back to top</a></p>
@@ -87,4 +145,5 @@
 
     <script src="../JavaScript/main.js"></script>
 </body>
+
 </html>
