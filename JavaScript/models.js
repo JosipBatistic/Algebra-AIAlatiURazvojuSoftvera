@@ -24,7 +24,7 @@ export class Tank {
         Object.freeze(this);
     }
 
-        get maxVolume() {
+    get maxVolume() {
         return (this.capacity * Tank.MAX_FILL_PERCENT) / 100;
     }
 
@@ -101,7 +101,7 @@ export class LoadingPlan {
         return this.#loads.delete(tankId);
     }
 
-        // All loads as plain objects: { tankId, cargoId, volume }
+    // All loads as plain objects: { tankId, cargoId, volume }
     entries() {
         return [...this.#loads].map(([tankId, load]) => ({ tankId, ...load }));
     }
@@ -122,7 +122,7 @@ export class LoadingPlan {
         return ship.evaluate(cargoMass, cargoMoment);
     }
 
-        // JSON.stringify() calls this method. Private fields are invisible to it,
+    // JSON.stringify() calls this method. Private fields are invisible to it,
     // so the loads have to be written out by hand.
     toJSON() {
         return {
